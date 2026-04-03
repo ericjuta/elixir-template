@@ -1,6 +1,6 @@
 # Symphony Setup
 
-This repository includes the repo-facing files needed for Symphony to orchestrate Codex against brier. Symphony itself still runs as a separate service.
+This repository vendors Symphony under `./symphony/elixir` and includes the repo-facing workflow files it needs to orchestrate Codex against Brier.
 
 ## Files in this repo
 
@@ -8,6 +8,7 @@ This repository includes the repo-facing files needed for Symphony to orchestrat
 - `.codex/worktree_init.sh`: workspace bootstrap helper
 - `.codex/skills/`: repo-local skills used by Symphony workers
 - `.github/pull_request_template.md`: PR body template used by push flows
+- `symphony/elixir/`: vendored Elixir/OTP Symphony service
 
 ## Before first run
 
@@ -33,22 +34,24 @@ Required environment at Symphony launch time:
 
 ## Run Symphony
 
-From a separate Symphony checkout:
+From this repository root:
 
 ~~~sh
-cd /path/to/symphony/elixir
 mise trust
 mise install
-mise exec -- mix setup
-mise exec -- mix build
-mise exec -- ./bin/symphony /Users/ericjuta/Projects/brier/WORKFLOW.md \
+make symphony-setup
+make symphony-build
+make symphony-check
+cd symphony/elixir
+mise exec -- ./bin/symphony ../../WORKFLOW.md \
   --i-understand-that-this-will-be-running-without-the-usual-guardrails
 ~~~
 
 Optional dashboard:
 
 ~~~sh
-mise exec -- ./bin/symphony /Users/ericjuta/Projects/brier/WORKFLOW.md \
+cd symphony/elixir
+mise exec -- ./bin/symphony ../../WORKFLOW.md \
   --i-understand-that-this-will-be-running-without-the-usual-guardrails \
   --port 4040
 ~~~
@@ -67,3 +70,11 @@ mise exec -- ./bin/symphony /Users/ericjuta/Projects/brier/WORKFLOW.md \
 - move one small ticket to `Todo`
 - verify a worker claims it and writes a `## Codex Workpad` comment
 - verify the worker branch and PR appear on GitHub
+
+## Root wrappers
+
+The repo root exposes convenience wrappers for the vendored service:
+
+- `make symphony-setup`
+- `make symphony-build`
+- `make symphony-check`

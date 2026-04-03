@@ -13,7 +13,9 @@ description: Push the current branch to origin and create or update the correspo
 
 1. Identify the current branch and inspect git status.
 2. Run local validation before pushing:
-   - mix check
+   - use mix check for root Phoenix app changes
+   - use make symphony-check for changes under symphony/
+   - run both when the branch changes both surfaces
 3. Push to origin with upstream tracking if needed:
    - git push -u origin HEAD
 4. If push is rejected because the branch is stale or non-fast-forward:

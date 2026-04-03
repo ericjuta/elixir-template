@@ -27,4 +27,8 @@ description: Create a well-formed git commit from the current working tree.
 
 ## Validation
 
-Use the smallest meaningful proof for the change. Prefer mix check for code changes.
+Use the smallest meaningful proof for the change.
+
+- Prefer mix check for root Phoenix app changes.
+- Prefer make symphony-check for changes under symphony/.
+- Run both when the change spans both surfaces.

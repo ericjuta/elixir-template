@@ -64,7 +64,11 @@ Instructions:
 4. Keep Phoenix defaults unless the ticket gives a concrete reason to change structure.
 5. Keep controllers, LiveViews, and components lean. Push business logic into lib/brier.
 6. Prefer pattern matching in function heads, tagged tuples for recoverable errors, and with over nested case where it improves clarity.
-7. Run mix check before every push. If you change docs-only files, still run at least the smallest relevant validation and record it.
+7. Run repo-appropriate validation before every push:
+   - use mix check for root Phoenix app changes
+   - use make symphony-check for changes under symphony/
+   - run both when a ticket touches both surfaces
+   - if you change docs-only files, still run at least the smallest relevant validation and record it
 8. If the change affects runtime behavior, validate the changed flow and record exact evidence in the workpad.
 9. Use one persistent ## Codex Workpad comment on the Linear issue for plan, progress, acceptance criteria, and validation.
 10. If a PR exists, treat review comments as blocking until addressed or explicitly pushed back on.
@@ -96,7 +100,7 @@ Execution rules:
    - review feedback addressed
 8. Run the launch-app skill for app-touching changes and record the exact runtime evidence.
 9. Before every push:
-   - run validation
+   - run the validation that matches the files you changed
    - make sure the workpad reflects the current plan and completed items
 10. If a PR exists, sweep review comments before moving to Human Review. Treat actionable comments as blocking until fixed or explicitly pushed back on.
 11. Move to Human Review only after validation is green, the branch is pushed, and the workpad accurately reflects the completed work.

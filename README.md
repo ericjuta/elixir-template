@@ -53,9 +53,13 @@ Or use the repo helpers:
 ```sh
 make setup
 make check
+make symphony-setup
+make symphony-build
+make symphony-check
 ```
 
 Use `mix check` or `make check` before pushing changes to stay aligned with CI.
+Use `make symphony-check` for changes under `symphony/elixir`.
 
 ## Agent Workflow
 
@@ -66,13 +70,14 @@ Use `mix check` or `make check` before pushing changes to stay aligned with CI.
 
 ## Symphony
 
-This repository now includes the repo-facing files Symphony expects when it orchestrates Codex against a target codebase:
+This repository now vendors the Symphony service under `./symphony/elixir` alongside the repo-facing files it uses to orchestrate Codex against Brier:
 
 - `WORKFLOW.md` is the project workflow contract Symphony reads at startup.
 - `.codex/worktree_init.sh` bootstraps a fresh workspace clone with `mix setup`.
 - `.codex/skills/` contains repo-local skills for `commit`, `pull`, `push`, `land`, `linear`, and `launch-app`.
 - `.github/pull_request_template.md` gives Symphony a stable PR body shape.
 - `ai_docs/symphony.md` is the local operator runbook for pointing Symphony at this repository.
+- `symphony/elixir/` contains the vendored Elixir/OTP Symphony service.
 
 Before using Symphony, update `WORKFLOW.md` for your Linear project:
 
@@ -81,4 +86,22 @@ Before using Symphony, update `WORKFLOW.md` for your Linear project:
 - change `workspace.root` if you want workspaces somewhere other than `~/code/brier-symphony-workspaces`
 - change the clone URL in `hooks.after_create` if this repository remote changes
 
-This repo does not vendor the Symphony service itself. Run Symphony separately and point it at this repository's `WORKFLOW.md`.
+Install and validate the vendored service from the repo root:
+
+```sh
+mise trust --yes
+mise install
+make symphony-setup
+make symphony-build
+make symphony-check
+```
+
+Start Symphony from the vendored service directory and point it at this repo's workflow:
+
+```sh
+cd symphony/elixir
+mise exec -- ./bin/symphony ../../WORKFLOW.md \
+  --i-understand-that-this-will-be-running-without-the-usual-guardrails
+```
+
+To expose the optional observability dashboard, add `--port 4040`.

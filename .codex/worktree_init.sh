@@ -6,3 +6,6 @@ repo_root="$(cd "$script_dir/.." && pwd)"
 
 cd "$repo_root"
 mix setup
+if [ -d "$repo_root/symphony/elixir" ]; then
+  (cd "$repo_root/symphony/elixir" && mix setup)
+fi

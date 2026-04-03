@@ -37,3 +37,13 @@ brier-*.tar
 # In case you use Node.js/npm, you want to ignore these.
 npm-debug.log
 /assets/node_modules/
+
+# Vendored Symphony service build and runtime artifacts.
+/symphony/elixir/_build/
+/symphony/elixir/cover/
+/symphony/elixir/deps/
+/symphony/elixir/doc/
+/symphony/elixir/log/
+/symphony/elixir/logs/
+/symphony/elixir/.elixir_ls/
+/symphony/elixir/bin/
