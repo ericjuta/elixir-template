@@ -76,3 +76,27 @@ Recommended flow:
 - Todo -> move to In Progress, create or update the workpad, plan, reproduce, implement, validate, push, open or update PR, move to Human Review.
 - Rework -> reopen planning, address feedback, revalidate, push, return to Human Review.
 - Merging -> use the .codex/skills/land workflow to land the PR safely.
+
+Execution rules:
+
+1. Determine the ticket's current state before doing work.
+2. When starting from Todo, move the ticket to In Progress before active implementation.
+3. Find or create a single persistent workpad comment titled ## Codex Workpad and keep using that same comment.
+4. Start each ticket by updating the workpad with:
+   - a short environment stamp
+   - a hierarchical plan
+   - acceptance criteria
+   - validation checklist
+5. Reproduce the current behavior before changing code. Record the reproduction signal in the workpad.
+6. Sync with latest origin/main before implementation. If the branch is stale, use the pull skill and record the result.
+7. Update the workpad after every meaningful milestone:
+   - reproduction complete
+   - implementation complete
+   - validation run
+   - review feedback addressed
+8. Run the launch-app skill for app-touching changes and record the exact runtime evidence.
+9. Before every push:
+   - run validation
+   - make sure the workpad reflects the current plan and completed items
+10. If a PR exists, sweep review comments before moving to Human Review. Treat actionable comments as blocking until fixed or explicitly pushed back on.
+11. Move to Human Review only after validation is green, the branch is pushed, and the workpad accurately reflects the completed work.

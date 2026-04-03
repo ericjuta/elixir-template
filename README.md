@@ -70,8 +70,9 @@ This repository now includes the repo-facing files Symphony expects when it orch
 
 - `WORKFLOW.md` is the project workflow contract Symphony reads at startup.
 - `.codex/worktree_init.sh` bootstraps a fresh workspace clone with `mix setup`.
-- `.codex/skills/` contains repo-local skills for `commit`, `pull`, `push`, `land`, and `linear`.
+- `.codex/skills/` contains repo-local skills for `commit`, `pull`, `push`, `land`, `linear`, and `launch-app`.
 - `.github/pull_request_template.md` gives Symphony a stable PR body shape.
+- `ai_docs/symphony.md` is the local operator runbook for pointing Symphony at this repository.
 
 Before using Symphony, update `WORKFLOW.md` for your Linear project:
 
