@@ -9,12 +9,20 @@ Minimal Phoenix 1.8 starter optimized for fast local feedback and AI-assisted de
 - TimelessPhoenix is mounted behind Phoenix dev routes at /dev/dashboard so the starter stays safe by default.
 - usage_rules keeps AGENTS.md and .agents/skills aligned with the exact project dependencies.
 
+## Prerequisites
+
+- Elixir 1.19.x
+- Erlang/OTP 28
+- A working C/C++ toolchain for native dependency builds
+
 ## Setup
 
 ~~~sh
 mix deps.get
 mix setup
 ~~~
+
+\`mix setup\` fetches dependencies, syncs agent guidance, and builds the default frontend assets.
 
 ## Run
 
@@ -24,6 +32,13 @@ iex -S mix phx.server
 
 Visit http://localhost:4000.
 Observability is available at http://localhost:4000/dev/dashboard.
+
+## Runtime Tooling
+
+- Tidewave is mounted only in development and becomes available when the Phoenix server is running.
+- Timeless provides local logs, metrics, and traces at \`/dev/dashboard\`.
+- Timeless stores local observability data under \`priv/observability/\`.
+- usage_rules generates dependency-aware agent references under \`.agents/skills/\`.
 
 ## Checks
 
@@ -39,6 +54,8 @@ Or use the repo helpers:
 make setup
 make check
 ~~~
+
+Use \`mix check\` or \`make check\` before pushing changes to stay aligned with CI.
 
 ## Agent Workflow
 
