@@ -17,18 +17,18 @@ Minimal Phoenix 1.8 starter optimized for fast local feedback and AI-assisted de
 
 ## Setup
 
-~~~sh
+```sh
 mix deps.get
 mix setup
-~~~
+```
 
-\`mix setup\` fetches dependencies, syncs agent guidance, and builds the default frontend assets.
+`mix setup` fetches dependencies, syncs agent guidance, and builds the default frontend assets.
 
 ## Run
 
-~~~sh
+```sh
 iex -S mix phx.server
-~~~
+```
 
 Visit http://localhost:4000.
 Observability is available at http://localhost:4000/dev/dashboard.
@@ -36,26 +36,26 @@ Observability is available at http://localhost:4000/dev/dashboard.
 ## Runtime Tooling
 
 - Tidewave is mounted only in development and becomes available when the Phoenix server is running.
-- Timeless provides local logs, metrics, and traces at \`/dev/dashboard\`.
-- Timeless stores local observability data under \`priv/observability/\`.
-- usage_rules generates dependency-aware agent references under \`.agents/skills/\`.
+- Timeless provides local logs, metrics, and traces at `/dev/dashboard`.
+- Timeless stores local observability data under `priv/observability/`.
+- usage_rules generates dependency-aware agent references under `.agents/skills/`.
 
 ## Checks
 
-~~~sh
+```sh
 mix test
 mix credo --strict
 mix format --check-formatted
-~~~
+```
 
 Or use the repo helpers:
 
-~~~sh
+```sh
 make setup
 make check
-~~~
+```
 
-Use \`mix check\` or \`make check\` before pushing changes to stay aligned with CI.
+Use `mix check` or `make check` before pushing changes to stay aligned with CI.
 
 ## Agent Workflow
 
@@ -63,3 +63,21 @@ Use \`mix check\` or \`make check\` before pushing changes to stay aligned with 
 - Use the Timeless dashboard for logs, metrics, and traces while iterating locally.
 - Run mix usage_rules.sync after dependency changes to refresh dependency-aware guidance.
 - Keep AGENTS.md and generated skills committed so a fresh clone is immediately agent-ready.
+
+## Symphony
+
+This repository now includes the repo-facing files Symphony expects when it orchestrates Codex against a target codebase:
+
+- `WORKFLOW.md` is the project workflow contract Symphony reads at startup.
+- `.codex/worktree_init.sh` bootstraps a fresh workspace clone with `mix setup`.
+- `.codex/skills/` contains repo-local skills for `commit`, `pull`, `push`, `land`, and `linear`.
+- `.github/pull_request_template.md` gives Symphony a stable PR body shape.
+
+Before using Symphony, update `WORKFLOW.md` for your Linear project:
+
+- replace `tracker.project_slug`
+- confirm your Linear workflow includes `Todo`, `In Progress`, `Human Review`, `Merging`, `Rework`, and `Done`, or adjust the state names in `WORKFLOW.md`
+- change `workspace.root` if you want workspaces somewhere other than `~/code/brier-symphony-workspaces`
+- change the clone URL in `hooks.after_create` if this repository remote changes
+
+This repo does not vendor the Symphony service itself. Run Symphony separately and point it at this repository's `WORKFLOW.md`.
